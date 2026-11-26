@@ -1,0 +1,146 @@
+@DesAEA14_HostAddress = http://localhost:5242
+
+### Productos
+GET {{DesAEA14_HostAddress}}/api/Products
+Accept: application/json
+
+###
+
+### Insertar producto
+POST {{DesAEA14_HostAddress}}/api/Products
+Content-Type: application/json
+
+{
+  "name": "Monitor",
+  "price": 650
+}
+
+###
+
+### Actualizar precio del producto
+PUT {{DesAEA14_HostAddress}}/api/Products/price
+Content-Type: application/json
+
+{
+  "id": 3,
+  "precio": 95
+}
+
+###
+
+### Eliminar producto
+DELETE {{DesAEA14_HostAddress}}/api/Products/4
+Accept: application/json
+
+###
+
+### Eliminar lista de productos
+DELETE {{DesAEA14_HostAddress}}/api/Products/list
+Content-Type: application/json
+
+[
+  { "id": 4 },
+  { "idProducts": 5 }
+]
+
+###
+
+### Clientes
+GET {{DesAEA14_HostAddress}}/api/Customers
+Accept: application/json
+
+###
+
+### Insertar cliente
+POST {{DesAEA14_HostAddress}}/api/Customers
+Content-Type: application/json
+
+{
+  "firstName": "Luis",
+  "lastName": "Zapata",
+  "documentNumber": "10293847"
+}
+
+###
+
+### Actualizar número de documento
+PUT {{DesAEA14_HostAddress}}/api/Customers/document-number
+Content-Type: application/json
+
+{
+  "id": 2,
+  "documentNumber": "70011223"
+}
+
+###
+
+### Eliminar cliente
+DELETE {{DesAEA14_HostAddress}}/api/Customers/3
+Accept: application/json
+
+###
+
+### Facturas
+GET {{DesAEA14_HostAddress}}/api/Invoices
+Accept: application/json
+
+###
+
+### Insertar factura
+POST {{DesAEA14_HostAddress}}/api/Invoices
+Content-Type: application/json
+
+{
+  "idCustomer": 2,
+  "date": "2026-11-26T15:00:00",
+  "invoiceNumber": "F001-0002",
+  "total": 0
+}
+
+###
+
+### Insertar lista de facturas por cliente
+POST {{DesAEA14_HostAddress}}/api/Invoices/by-customer
+Content-Type: application/json
+
+{
+  "idCliente": 2,
+  "invoices": [
+    {
+      "date": "2026-11-26T16:00:00",
+      "invoiceNumber": "F001-0003",
+      "total": 160
+    },
+    {
+      "date": "2026-11-26T16:10:00",
+      "invoiceNumber": "F001-0004",
+      "total": 80
+    }
+  ]
+}
+
+###
+
+### Insertar detalle de factura
+POST {{DesAEA14_HostAddress}}/api/Invoices/details
+Content-Type: application/json
+
+{
+  "idInvoice": 2,
+  "details": [
+    {
+      "idProduct": 2,
+      "amount": 2,
+      "price": 45.5,
+      "subTotal": 91
+    },
+    {
+      "idProduct": 3,
+      "amount": 1,
+      "price": 95,
+      "subTotal": 95
+    }
+  ]
+}
+
+###
